@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UNO Royale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════ LOADING SCREEN ══════════ -->
+<div id="loadingScreen" class="screen active">
+  <div class="loading-particles" id="loadingParticles"></div>
+  <div class="loading-content">
+    <div class="loading-logo">
+      <span class="logo-u">U</span><span class="logo-n">N</span><span class="logo-o">O</span>
+    </div>
+    <div class="loading-subtitle">ROYALE</div>
+    <div class="loading-bar-wrap">
+      <div class="loading-bar" id="loadingBar"></div>
+    </div>
+    <div class="loading-text" id="loadingText">Initializing...</div>
+  </div>
+</div>
+
+<!-- ══════════ MENU SCREEN ══════════ -->
+<div id="menuScreen" class="screen">
+  <canvas id="particleCanvas"></canvas>
+  <div class="menu-content">
+    <div class="menu-logo">
+      <div class="logo-main">
+        <span class="logo-u">U</span><span class="logo-n">N</span><span class="logo-o">O</span>
+      </div>
+      <div class="logo-royale">ROYALE</div>
+      <div class="logo-subtitle">Multiplayer • Real-time • Hingga 5 Pemain</div>
+    </div>
+    <div class="menu-cards-decor">
+      <div class="decor-card red">
+        <span>7</span>
+      </div>
+      <div class="decor-card yellow">
+        <span>⊘</span>
+      </div>
+      <div class="decor-card green">
+        <span>+2</span>
+      </div>
+      <div class="decor-card blue">
+        <span>↺</span>
+      </div>
+    </div>
+    <div class="menu-buttons">
+      <button class="btn-primary" onclick="showCreateRoom()">
+        <span class="btn-icon">🎮</span> Buat Room
+      </button>
+      <button class="btn-secondary" onclick="showJoinRoom()">
+        <span class="btn-icon">🚀</span> Gabung Room
+      </button>
+      <button class="btn-ghost" onclick="showHowToPlay()">
+        <span class="btn-icon">📖</span> Cara Main
+      </button>
+    </div>
+    <div class="menu-version">v2.0 • UNO Royale</div>
+  </div>
+</div>
+
+<!-- ══════════ CREATE ROOM SCREEN ══════════ -->
+<div id="createRoomScreen" class="screen">
+  <canvas id="particleCanvas2"></canvas>
+  <div class="form-container">
+    <button class="btn-back" onclick="showMenu()">← Kembali</button>
+    <div class="form-title">
+      <div class="form-icon">🎮</div>
+      <h2>Buat Room</h2>
+      <p>Atur sesi permainan kamu</p>
+    </div>
+    <div class="glass-form">
+      <div class="form-group">
+        <label>Nama Pemain</label>
+        <input type="text" id="createName" placeholder="Masukkan namamu..." maxlength="15" />
+      </div>
+      <div class="form-group">
+        <label>Mode Permainan</label>
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="normal" onclick="selectMode(this)">
+            <span class="mode-icon">🎯</span>
+            <span class="mode-label">Normal</span>
+            <span class="mode-desc">Klasik</span>
+          </button>
+          <button class="mode-btn" data-mode="stack" onclick="selectMode(this)">
+            <span class="mode-icon">📚</span>
+            <span class="mode-label">Stack</span>
+            <span class="mode-desc">Tumpuk kartu</span>
+          </button>
+          <button class="mode-btn" data-mode="chaos" onclick="selectMode(this)">
+            <span class="mode-icon">🌪️</span>
+            <span class="mode-label">Chaos</span>
+            <span class="mode-desc">Extra wild</span>
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Jumlah Pemain Maksimum</label>
+        <div class="player-count-selector">
+          <button class="count-btn active" data-count="1" onclick="selectCount(this)">1</button>
+          <button class="count-btn" data-count="2" onclick="selectCount(this)">2</button>
+          <button class="count-btn" data-count="3" onclick="selectCount(this)">3</button>
+          <button class="count-btn" data-count="4" onclick="selectCount(this)">4</button>
+          <button class="count-btn" data-count="5" onclick="selectCount(this)">5</button>
+        </div>
+        <p class="count-note" id="countNote">Slot kosong akan diisi bot 🤖</p>
+      </div>
+      <div class="form-group">
+        <label>Kartu Awal: <span id="startCardsVal" class="slider-val">7</span></label>
+        <input type="range" id="startCards" min="5" max="10" value="7" class="slider" oninput="document.getElementById('startCardsVal').textContent=this.value" />
+      </div>
+      <div class="form-group">
+        <label>Timer Turn</label>
+        <div class="timer-selector">
+          <button class="timer-btn" data-time="0" onclick="selectTimer(this)">∞</button>
+          <button class="timer-btn active" data-time="30" onclick="selectTimer(this)">30s</button>
+          <button class="timer-btn" data-time="20" onclick="selectTimer(this)">20s</button>
+          <button class="timer-btn" data-time="15" onclick="selectTimer(this)">15s</button>
+        </div>
+      </div>
+      <button class="btn-primary btn-full" onclick="createRoom()">
+        <span class="btn-icon">🚀</span> Buat Room
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ JOIN ROOM SCREEN ══════════ -->
+<div id="joinRoomScreen" class="screen">
+  <canvas id="particleCanvas3"></canvas>
+  <div class="form-container">
+    <button class="btn-back" onclick="showMenu()">← Kembali</button>
+    <div class="form-title">
+      <div class="form-icon">🚀</div>
+      <h2>Gabung Room</h2>
+      <p>Masukkan kode dari temanmu</p>
+    </div>
+    <div class="glass-form">
+      <div class="form-group">
+        <label>Nama Pemain</label>
+        <input type="text" id="joinName" placeholder="Namamu..." maxlength="15" />
+      </div>
+      <div class="form-group">
+        <label>Kode Room</label>
+        <input type="text" id="joinCode" placeholder="Contoh: ABCD1" maxlength="5" style="text-transform:uppercase;letter-spacing:4px;font-size:1.4rem;text-align:center;" oninput="this.value=this.value.toUpperCase()" />
+      </div>
+      <button class="btn-primary btn-full" onclick="joinRoom()">
+        <span class="btn-icon">🎮</span> Gabung Room
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ LOBBY SCREEN ══════════ -->
+<div id="lobbyScreen" class="screen">
+  <div class="lobby-container">
+    <div class="lobby-header">
+      <div class="lobby-title">
+        <h2>🏰 Ruang Tunggu</h2>
+      </div>
+      <div class="room-code-display">
+        <span class="code-label">KODE ROOM</span>
+        <div class="code-box" id="lobbyCode" onclick="copyCode()">- - - - -</div>
+        <span class="code-hint">Ketuk untuk salin 📋</span>
+      </div>
+    </div>
+    <div class="lobby-settings-display" id="lobbySettingsDisplay"></div>
+    <div class="lobby-players" id="lobbyPlayers"></div>
+    <div class="lobby-actions">
+      <button class="btn-primary btn-full" id="startBtn" onclick="startGame()" style="display:none">
+        <span class="btn-icon">⚡</span> Mulai Permainan
+      </button>
+      <p class="lobby-wait" id="lobbyWait">Menunggu host memulai...</p>
+      <button class="btn-ghost btn-sm" onclick="leaveRoom()">🚪 Keluar Room</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ GAME SCREEN ══════════ -->
+<div id="gameScreen" class="screen">
+  <!-- Top bar -->
+  <div class="game-topbar">
+    <div class="topbar-left">
+      <div class="turn-indicator" id="turnIndicator">Giliran: -</div>
+    </div>
+    <div class="topbar-center">
+      <div class="game-mode-badge" id="gameModeBadge">NORMAL</div>
+    </div>
+    <div class="topbar-right">
+      <div class="deck-count" id="deckCount">🂠 <span>52</span></div>
+    </div>
+  </div>
+
+  <!-- Timer bar -->
+  <div class="timer-bar-wrap" id="timerBarWrap" style="display:none">
+    <div class="timer-bar-fill" id="timerBarFill"></div>
+    <span class="timer-text" id="timerText">30</span>
+  </div>
+
+  <!-- Opponents -->
+  <div class="opponents-area" id="opponentsArea"></div>
+
+  <!-- Center play area -->
+  <div class="play-area">
+    <div class="discard-zone">
+      <div class="card-slot">
+        <div class="card game-card" id="topCardEl">
+          <div class="card-inner"></div>
+        </div>
+      </div>
+      <div class="current-color-ring" id="colorRing"></div>
+    </div>
+    <div class="draw-zone">
+      <div class="card game-card card-back" id="drawBtn" onclick="drawCard()">
+        <div class="card-back-design">
+          <span>UNO</span>
+        </div>
+      </div>
+      <span class="draw-label">Ambil</span>
+    </div>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="action-buttons">
+    <button class="btn-uno" id="unoBtn" onclick="sayUno()">
+      <span>UNO!</span>
+    </button>
+    <div class="draw-pending-badge" id="drawPendingBadge" style="display:none">
+      +<span id="drawPendingNum">0</span>
+    </div>
+  </div>
+
+  <!-- Player hand -->
+  <div class="hand-area" id="handArea">
+    <div class="hand-label">Kartu Kamu (<span id="handCount">0</span>)</div>
+    <div class="hand-cards" id="handCards"></div>
+  </div>
+
+  <!-- Other players UNO catch -->
+  <div class="catch-uno-area" id="catchUnoArea"></div>
+</div>
+
+<!-- ══════════ COLOR CHOOSER MODAL ══════════ -->
+<div id="colorModal" class="modal-overlay" style="display:none">
+  <div class="modal-box">
+    <div class="modal-title">🎨 Pilih Warna</div>
+    <div class="color-choices">
+      <button class="color-choice red" onclick="chooseColor('red')">🔴 Merah</button>
+      <button class="color-choice yellow" onclick="chooseColor('yellow')">🟡 Kuning</button>
+      <button class="color-choice green" onclick="chooseColor('green')">🟢 Hijau</button>
+      <button class="color-choice blue" onclick="chooseColor('blue')">🔵 Biru</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ WIN SCREEN ══════════ -->
+<div id="winScreen" class="screen">
+  <div class="win-particles" id="winParticles"></div>
+  <div class="win-container">
+    <div class="win-trophy">🏆</div>
+    <div class="win-title" id="winTitle">PEMENANG!</div>
+    <div class="win-name" id="winName">-</div>
+    <div class="win-subtitle" id="winSubtitle"></div>
+    <div class="leaderboard-box" id="leaderboardBox"></div>
+    <div class="win-buttons">
+      <button class="btn-primary" onclick="backToMenu()">🏠 Menu Utama</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ HOW TO PLAY MODAL ══════════ -->
+<div id="howToPlayModal" class="modal-overlay" style="display:none">
+  <div class="modal-box how-to-play">
+    <div class="modal-title">📖 Cara Main UNO Royale</div>
+    <div class="htp-content">
+      <div class="htp-section">
+        <h3>🎯 Tujuan</h3>
+        <p>Jadilah pemain pertama yang menghabiskan semua kartu di tanganmu!</p>
+      </div>
+      <div class="htp-section">
+        <h3>🃏 Kartu Khusus</h3>
+        <div class="htp-cards">
+          <div class="htp-card"><span class="hc-icon">⊘</span> <b>Skip</b> — Lewati giliran pemain berikutnya</div>
+          <div class="htp-card"><span class="hc-icon">↺</span> <b>Reverse</b> — Balik arah giliran</div>
+          <div class="htp-card"><span class="hc-icon">+2</span> <b>Draw Two</b> — Pemain berikut ambil 2 kartu</div>
+          <div class="htp-card"><span class="hc-icon">🌈</span> <b>Wild</b> — Pilih warna sesukamu</div>
+          <div class="htp-card"><span class="hc-icon">+4</span> <b>Wild +4</b> — Pilih warna + pemain berikut ambil 4</div>
+        </div>
+      </div>
+      <div class="htp-section">
+        <h3>📢 UNO!</h3>
+        <p>Tekan tombol <b>UNO!</b> saat kartu kamu tinggal 1. Jika ketahuan tidak UNO, ambil 2 kartu penalti!</p>
+      </div>
+      <div class="htp-section">
+        <h3>🌪️ Mode Chaos</h3>
+        <p>Extra kartu Wild dan Wild+4 di deck. Lebih unpredictable!</p>
+      </div>
+      <div class="htp-section">
+        <h3>📚 Mode Stack</h3>
+        <p>+2 bisa ditumpuk dengan +2, dan +4 bisa ditumpuk dengan +4!</p>
+      </div>
+    </div>
+    <button class="btn-primary btn-full" onclick="closeHowToPlay()">✅ Mengerti!</button>
+  </div>
+</div>
+
+<!-- ══════════ TOAST NOTIFICATION ══════════ -->
+<div id="toast" class="toast"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
